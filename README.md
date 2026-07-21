@@ -39,26 +39,32 @@ The project is built with **Node.js + Express.js** for the backend and **React +
 ---
 
 ## 📂 Project Structure
+
 BYD-Stock-Management-System/
 
 │
 ├── Backend/
-│ ├── routes/
-│ ├── controllers/
-│ ├── middleware/
-│ ├── server.js
-│ └── package.json
+│   │
+│   ├── routes/          # API route definitions
+│   ├── controllers/     # Business logic and request handling
+│   ├── middleware/      # Express middleware functions
+│   ├── server.js        # Backend entry point
+│   └── package.json     # Backend dependencies
 │
 ├── Frontend/
-│ ├── src/
-│ │ ├── components/
-│ │ ├── pages/
-│ │ ├── context/
-│ │ └── App.jsx
-│ ├── package.json
-│ └── vite.config.js
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── components/  # Reusable React components
+│   │   ├── pages/       # Application pages
+│   │   ├── context/     # React Context for state management
+│   │   └── App.jsx      # Main React application component
+│   │
+│   ├── package.json     # Frontend dependencies
+│   └── vite.config.js   # Vite configuration
 │
-└── README.md
+└── README.md            # Project documentation
+```
 
 ---
 
@@ -66,7 +72,7 @@ BYD-Stock-Management-System/
 
 Before running the project, make sure you have:
 
-- Node.js 18+ (recommended)
+- Node.js 18+
 - npm
 
 Check your versions:
