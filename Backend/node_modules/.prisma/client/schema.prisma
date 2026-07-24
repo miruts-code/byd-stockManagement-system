@@ -1,0 +1,51 @@
+// Prisma schema for the TMS Import Stock Management System
+// Database: Neon (serverless Postgres)
+// Run `npx prisma migrate dev --name init` after setting DATABASE_URL / DIRECT_URL in .env
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled connection (via -pooler / pgbouncer) — used at runtime
+  directUrl = env("DIRECT_URL") // direct connection — used by Prisma Migrate
+}
+
+model CarModel {
+  id         String      @id @default(cuid())
+  carModel   String // e.g. "Byd Seagull"
+  year       String? // nullable, e.g. "2024" (some models have no year variants)
+  spareParts SparePart[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([carModel, year])
+}
+
+model SparePart {
+  id       String @id @default(cuid())
+  name     String
+  quantity Int    @default(0)
+
+  carModel   CarModel @relation(fields: [carModelId], references: [id], onDelete: Cascade)
+  carModelId String
+
+  sales SaleHistory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SaleHistory {
+  id            String   @id @default(cuid())
+  sparePartName String // denormalized snapshot, kept even if the part is later deleted
+  carModel      String
+  year          String?
+  quantity      Int
+  soldDate      DateTime @default(now())
+
+  sparePart   SparePart? @relation(fields: [sparePartId], references: [id], onDelete: SetNull)
+  sparePartId String?
+}
