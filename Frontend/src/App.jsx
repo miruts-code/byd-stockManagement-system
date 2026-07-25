@@ -2,10 +2,10 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { StockProvider } from "./context/StockContext";
 import Navbar from "./components/Navbar";
-import HomePage from "./components/HomePage";
-import ProductsPage from "./components/ProductsPage";
-import SparePartsPage from "./components/SparePartsPage";
-import HistoryPage from "./components/HistoryPage";
+import HomePage from "./pages/HomePage";
+import ProductsPage from "./pages/ProductsPage";
+import SparePartsPage from "./pages/SparePartsPage";
+import HistoryPage from "./pages/HistoryPage";
 import "./App.css";
 
 function App() {
