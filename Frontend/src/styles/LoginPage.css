@@ -1,0 +1,269 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    padding: 20px;
+    position: relative;
+}
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    animation: fadeIn 0.6s ease;
+}
+
+.login h2 {
+    text-align: center;
+    color: #1e3a8a;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   LABELS
+========================================= */
+
+.login label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.login input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.login input::placeholder {
+    color: #9ca3af;
+}
+
+.login input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
+}
+
+/* =========================================
+   VALID INPUT
+========================================= */
+
+.login input.valid {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.login input.valid:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 10px rgba(22, 163, 74, 0.25);
+}
+
+/* =========================================
+   INVALID INPUT
+========================================= */
+
+.login input.invalid {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.login input.invalid:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error {
+    width: 100%;
+    padding: 12px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    animation: shake 0.3s ease;
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.success {
+    width: 100%;
+    padding: 12px;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.login button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.login button:active {
+    transform: scale(0.98);
+}
+
+.login button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-5px);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .login {
+        max-width: 380px;
+        padding: 30px;
+    }
+
+    .login h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login {
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+
+    .login h2 {
+        font-size: 1.6rem;
+    }
+
+    .login input {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .login button {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .error,
+    .success {
+        font-size: 13px;
+    }
+}

@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
@@ -7,8 +8,10 @@ app.use(cors());
 app.use(express.json());
 
 const carModelRoutes = require("./src/routes/carModelRoutes");
+const authRoutes = require("./src/routes/authRoutes");
 
 app.use("/api/car-models", carModelRoutes);
+app.use("/api/auth", authRoutes);
 
 const PORT = 5000;
 
