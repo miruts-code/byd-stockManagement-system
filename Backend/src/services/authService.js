@@ -1,8 +1,8 @@
-import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
-import prisma from "../config/prismaClient.js";
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const prisma = require("../config/prismaClient");
 
-export const login = async (email, password) => {
+const login = async (email, password) => {
   const user = await prisma.user.findUnique({
     where: {
       email,
@@ -23,6 +23,7 @@ export const login = async (email, password) => {
     {
       id: user.id,
       email: user.email,
+      role: user.role,
     },
     process.env.JWT_SECRET,
     {
@@ -34,7 +35,11 @@ export const login = async (email, password) => {
     token,
     user: {
       id: user.id,
+      name: user.name,
       email: user.email,
+      role: user.role,
     },
   };
 };
+
+module.exports = { login };

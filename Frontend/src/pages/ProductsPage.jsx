@@ -1,130 +1,165 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext.jsx";
+import Loading from "../components/Loading.jsx";
 import "../styles/ProductsPage.css";
 
 const ProductsPage = () => {
-  const navigate = useNavigate();
+  const { token } = useAuth();
 
-  const [carModels, setCarModels] = useState([]);
-  const [selectedCarModel, setSelectedCarModel] = useState(null);
+  const [spareParts, setSpareParts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [nameFilter, setNameFilter] = useState("");
+  const [sellQuantities, setSellQuantities] = useState({});
 
-  useEffect(() => {
-    fetchCarModels();
-  }, []);
-
-  const fetchCarModels = async () => {
+  const fetchSpareParts = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/car-models");
+      setLoading(true);
+      setError("");
+
+      const response = await fetch("http://localhost:5000/api/spare-parts", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
       const result = await response.json();
 
-      if (result.success) {
-        // Group rows by carModel
-        const grouped = {};
-
-        result.data.forEach((item) => {
-          if (!grouped[item.carModel]) {
-            grouped[item.carModel] = {
-              id: item.id,
-              name: item.carModel,
-              years: [],
-            };
-          }
-
-          if (item.year) {
-            grouped[item.carModel].years.push(item.year);
-          }
-        });
-
-        const formatted = Object.values(grouped).map((model) => ({
-          ...model,
-          years: model.years.length ? model.years : null,
-        }));
-
-        setCarModels(formatted);
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to fetch spare parts");
       }
-    } catch (error) {
-      console.error("Error fetching car models:", error);
+
+      setSpareParts(result.data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleCarModelClick = (model) => {
-    if (model.years) {
-      setSelectedCarModel(model);
-    } else {
-      navigate(`/spare-parts/${model.id}`);
-    }
+  useEffect(() => {
+    if (!token) return;
+    fetchSpareParts();
+  }, [token]);
+
+  const filteredParts = spareParts.filter((part) =>
+    part.name.toLowerCase().includes(nameFilter.trim().toLowerCase())
+  );
+
+  const handleSell = async (part) => {
+    const entered = sellQuantities[part.id];
+    const sellQty = entered === undefined || entered === "" ? 1 : Number(entered);
+
+    if (!sellQty || sellQty <= 0 || sellQty > part.quantity) return;
+
+    await fetch(`http://localhost:5000/api/spare-parts/${part.id}/sell`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ quantity: sellQty }),
+    });
+
+    setSellQuantities((prev) => ({ ...prev, [part.id]: "" }));
+    fetchSpareParts();
   };
 
-  const handleYearSelect = (year) => {
-    navigate(`/spare-parts/${selectedCarModel.id}-${year}`);
+  const handleRemove = async (part) => {
+    const confirmed = window.confirm(`Remove "${part.name}" from inventory?`);
+    if (!confirmed) return;
+
+    await fetch(`http://localhost:5000/api/spare-parts/${part.id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    fetchSpareParts();
   };
 
-  const handleBackClick = () => {
-    navigate("/");
-  };
-
-  const handleNextClick = () => {
-    navigate("/history");
-  };
+  if (loading) {
+    return <Loading message="Loading spare parts..." />;
+  }
 
   return (
     <div className="products-page">
-      <h2>BYD Car Models & Others</h2>
+      <h2>Spare Parts</h2>
 
-      {selectedCarModel && (
-        <div className="year-selector-modal">
-          <div className="year-selector-content">
-            <h3>Select Year for {selectedCarModel.name}</h3>
+      <div className="spare-parts-filters">
+        <input
+          type="text"
+          placeholder="Search part name"
+          value={nameFilter}
+          onChange={(e) => setNameFilter(e.target.value)}
+        />
+      </div>
 
-            <div className="year-buttons">
-              {selectedCarModel.years.map((year) => (
-                <button
-                  key={year}
-                  className="year-button"
-                  onClick={() => handleYearSelect(year)}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
+      {error && <p className="error">{error}</p>}
 
-            <button
-              className="close-button"
-              onClick={() => setSelectedCarModel(null)}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
+      {!error && spareParts.length === 0 && (
+        <p className="empty-state">
+          No spare parts yet — add one from the Add Spare Part page.
+        </p>
       )}
 
-      <div className="car-models-grid">
-        {carModels.map((model) => (
-          <div
-            key={model.id}
-            className="car-model-card"
-            onClick={() => handleCarModelClick(model)}
-          >
-            <p>{model.name}</p>
+      {!error && spareParts.length > 0 && filteredParts.length === 0 && (
+        <p className="empty-state">No spare parts match "{nameFilter}".</p>
+      )}
 
-            {model.years && (
-              <span className="year-badge">
-                Select Year
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="products-navigation">
-        <button className="back-button" onClick={handleBackClick}>
-          ← Back
-        </button>
-
-        <button className="next-button1" onClick={handleNextClick}>
-          Next →
-        </button>
-      </div>
+      {filteredParts.length > 0 && (
+        <table className="spare-parts-table">
+          <thead>
+            <tr>
+              <th>Spare Part Name</th>
+              <th>Quantity</th>
+              <th>Minimum Price</th>
+              <th>Maximum Price</th>
+              <th>Car Model</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredParts.map((part) => (
+              <tr key={part.id}>
+                <td>{part.name}</td>
+                <td>{part.quantity}</td>
+                <td>{part.minPrice ?? "—"}</td>
+                <td>{part.maxPrice ?? "—"}</td>
+                <td>
+                  {part.carModel?.carModel} {part.carModel?.year || ""}
+                </td>
+                <td className="row-actions-cell">
+                  <input
+                    type="number"
+                    min="1"
+                    max={part.quantity}
+                    placeholder="Qty"
+                    className="sell-qty-input"
+                    value={sellQuantities[part.id] ?? ""}
+                    onChange={(e) =>
+                      setSellQuantities((prev) => ({
+                        ...prev,
+                        [part.id]: e.target.value,
+                      }))
+                    }
+                  />
+                  <button
+                    className="action-button sell-btn"
+                    disabled={part.quantity === 0}
+                    onClick={() => handleSell(part)}
+                  >
+                    Sell
+                  </button>
+                  <button
+                    className="action-button delete-btn"
+                    onClick={() => handleRemove(part)}
+                  >
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 };

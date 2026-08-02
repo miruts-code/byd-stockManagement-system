@@ -1,21 +1,17 @@
-// Prisma schema for the TMS Import Stock Management System
-// Database: Neon (serverless Postgres)
-// Run `npx prisma migrate dev --name init` after setting DATABASE_URL / DIRECT_URL in .env
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL") // pooled connection (via -pooler / pgbouncer) — used at runtime
-  directUrl = env("DIRECT_URL") // direct connection — used by Prisma Migrate
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model CarModel {
   id         String      @id @default(cuid())
-  carModel   String // e.g. "Byd Seagull"
-  year       String? // nullable, e.g. "2024" (some models have no year variants)
+  carModel   String
+  year       String?
   spareParts SparePart[]
 
   createdAt DateTime @default(now())
@@ -29,6 +25,10 @@ model SparePart {
   name     String
   quantity Int    @default(0)
 
+  // Price
+  minPrice Float?
+  maxPrice Float?
+
   carModel   CarModel @relation(fields: [carModelId], references: [id], onDelete: Cascade)
   carModelId String
 
@@ -40,7 +40,7 @@ model SparePart {
 
 model SaleHistory {
   id            String   @id @default(cuid())
-  sparePartName String // denormalized snapshot, kept even if the part is later deleted
+  sparePartName String
   carModel      String
   year          String?
   quantity      Int
@@ -49,12 +49,22 @@ model SaleHistory {
   sparePart   SparePart? @relation(fields: [sparePartId], references: [id], onDelete: SetNull)
   sparePartId String?
 }
+
 model User {
   id        String   @id @default(cuid())
   name      String
   email     String   @unique
   password  String
-  role      String   @default("STAFF")
+
+  role      Role     @default(STAFF)
+
+  isActive  Boolean  @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  ADMIN
+  STAFF
 }

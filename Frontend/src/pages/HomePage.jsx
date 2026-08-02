@@ -11,25 +11,25 @@ const HomePage = () => {
   }, []);
 
   const rowOne = [
-    "Brake Pad",
-    "Headlight",
-    "Battery",
-    "Radiator",
-    "Wheel Hub",
-    "Shock Absorber",
-    "Oil Filter",
-    "Side Mirror",
+    "Rear Engine Hood",
+    "Rear Door RHS",
+    "Fender",
+    "Knuckle",
+    "Steering Rack",
+    "Front Windshield Glass",
+    "Rear Bumper",
+    "Stabilizer Link",
   ];
 
   const rowTwo = [
-    "Steering Rack",
-    "Tail Light",
+    "Brake Pad",
     "Brake Disc",
-    "Fuse Box",
-    "Door Handle",
+    "Headlight",
+    "Tail Light",
+    "Battery",
     "Motor",
+    "Shock Absorber",
     "Air Filter",
-    "Suspension",
   ];
 
   return (
@@ -54,6 +54,7 @@ const HomePage = () => {
 
       {/* Carousel */}
       <div className="carousel-section">
+
         <div className="carousel">
           <div className="carousel-track left">
             {[...rowOne, ...rowOne].map((part, index) => (
@@ -73,6 +74,7 @@ const HomePage = () => {
             ))}
           </div>
         </div>
+
       </div>
 
     </div>

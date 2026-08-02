@@ -9,9 +9,22 @@ app.use(express.json());
 
 const carModelRoutes = require("./src/routes/carModelRoutes");
 const authRoutes = require("./src/routes/authRoutes");
+const sparePartRoutes = require("./src/routes/sparePartRoutes");
+const historyRoutes = require("./src/routes/historyRoutes");
+const userRoutes = require("./src/routes/userRoutes");
+
+const notFound = require("./src/middleware/notFound");
+const errorHandler = require("./src/middleware/errorHandler");
 
 app.use("/api/car-models", carModelRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/spare-parts", sparePartRoutes);
+app.use("/api/history", historyRoutes);
+app.use("/api/users", userRoutes);
+
+// Must be mounted last: 404 catch-all, then the error handler.
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = 5000;
 

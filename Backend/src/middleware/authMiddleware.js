@@ -1,11 +1,12 @@
 import jwt from "jsonwebtoken";
 
+// Authentication middleware
 export const verifyToken = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  if (!authHeader) {
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({
-      message: "Access denied",
+      message: "Access denied. No token provided.",
     });
   }
 
@@ -17,9 +18,26 @@ export const verifyToken = (req, res, next) => {
     req.user = decoded;
 
     next();
-  } catch {
+  } catch (error) {
     return res.status(401).json({
-      message: "Invalid token",
+      message: "Invalid or expired token.",
     });
   }
+};
+
+// Authorization middleware
+export const requireAdmin = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      message: "Unauthorized.",
+    });
+  }
+
+  if (req.user.role !== "ADMIN") {
+    return res.status(403).json({
+      message: "Forbidden. Admin access required.",
+    });
+  }
+
+  next();
 };
