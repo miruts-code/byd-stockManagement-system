@@ -77,7 +77,7 @@ const AddCarModelPage = () => {
         <button
           type="button"
           className="back-button"
-          onClick={() => navigate("/products")}
+          onClick={() => navigate("/car-models")}
         >
           ← Back
         </button>

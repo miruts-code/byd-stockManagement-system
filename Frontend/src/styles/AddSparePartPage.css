@@ -1,6 +1,6 @@
 .add-spare-part-page {
     width: 100%;
-    min-height: calc(100vh - 70px);
+    min-height: 100%;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -118,4 +118,23 @@
 
 .add-spare-part-form .form-actions button {
     flex: 1;
+}
+
+@media (max-width: 600px) {
+    .add-spare-part-page {
+        padding: 1.5rem 12px;
+    }
+
+    .add-spare-part-form {
+        padding: 24px;
+    }
+
+    .add-spare-part-form .price-row {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .add-spare-part-form .form-actions {
+        flex-direction: column;
+    }
 }

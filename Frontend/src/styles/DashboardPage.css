@@ -1,6 +1,5 @@
 .dashboard-page {
     width: 100%;
-    min-height: calc(100vh - 70px);
     background-color: #f0f4f8;
     padding: 2rem;
     box-sizing: border-box;
@@ -54,6 +53,7 @@
 .dashboard-actions {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -70,4 +70,10 @@
 .dashboard-page .error {
     text-align: center;
     color: #dc2626;
+}
+
+@media (max-width: 600px) {
+    .dashboard-page {
+        padding: 1rem;
+    }
 }

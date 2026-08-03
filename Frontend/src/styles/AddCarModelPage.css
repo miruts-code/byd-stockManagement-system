@@ -1,6 +1,6 @@
 .add-car-model-page {
     width: 100%;
-    min-height: calc(100vh - 70px);
+    min-height: 100%;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -72,4 +72,14 @@
 .add-car-model-form .success {
     color: #16a34a;
     font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .add-car-model-page {
+        padding: 1.5rem 12px;
+    }
+
+    .add-car-model-form {
+        padding: 24px;
+    }
 }

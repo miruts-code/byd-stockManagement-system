@@ -216,7 +216,7 @@ const HistoryPage = () => {
 
         <button
           className="back-button"
-          onClick={() => navigate("/products")}
+          onClick={() => navigate("/dashboard")}
         >
           ← Back
         </button>
